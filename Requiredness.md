@@ -1,6 +1,6 @@
 Requiredness is a Rapier-level concept that complements Dagger's nullability concept.
 
-## Dagger's Nullability
+# Dagger's Nullability
 
 In Dagger, an injection site is "nullable" if it can receive no value. Dagger's nullability is opt-in, since it must be indicated using the `@Nullable` annotation. For example:
 
@@ -19,7 +19,7 @@ In this provider method, the `foo` parameter injection site is nullable because 
 
 In the provider method, the `bar` parameter injection site is not nullable because it is not annotated with the `@Nullable` annotation. Therefore, Dagger will not allow any calls to the `provideBar` provider method with a `null` value for `bar`.
 
-## Rapier's Requiredness
+# Rapier's Requiredness
 
 Many of Rapier's code generation annotations allow users to provide default values, e.g., `@EnvironmentVariable`. In Rapier, an injection site is "required" if it is not nullable and has no default value. For example:
 
