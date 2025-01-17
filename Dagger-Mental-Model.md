@@ -2,11 +2,11 @@ Dagger is an enormously useful library, but its documentation is not great, in m
 
 ---
 
-## Components create "holes"
+# Components create "holes"
 
 Dagger `@Component` interfaces represent "holes" in your application's dependency graph. These holes declare the objects you need to obtain or inject.
 
-### Example:
+## Example:
 ```java
 @Component
 public interface MyComponent {
@@ -18,11 +18,11 @@ public interface MyComponent {
 
 ---
 
-## Modules create "pegs"
+# Modules create "pegs"
 
 Modules define how to "fill" the holes in the dependency graph by providing the necessary objects.
 
-### Example:
+## Example:
 ```java
 @Module
 public class MyModule {
@@ -33,7 +33,7 @@ public class MyModule {
 }
 ```
 
-### Putting It Together:
+## Putting It Together:
 ```java
 @Component(modules = MyModule.class)
 public interface MyComponent {
@@ -54,11 +54,11 @@ public class Main {
 
 ---
 
-## Modules can also have holes
+# Modules can also have holes
 
 Modules can depend on values or objects that must be provided by other parts of the graph, creating their own "holes."
 
-### Example:
+## Example:
 
 ```java
 @Module
@@ -89,7 +89,7 @@ public interface MyComponent {
 }
 ```
 
-### Application Code:
+## Application Code:
 ```java
 public class Main {
     public static void main(String[] args) {
@@ -104,11 +104,11 @@ public class Main {
 
 ---
 
-### Factory Methods
+## Factory Methods
 
 Modules can depend on values provided by other modules, using factory methods for their creation.
 
-### Example with Dependencies Between Modules:
+## Example with Dependencies Between Modules:
 ```java
 @Module
 public class DatabaseModule {
@@ -136,11 +136,11 @@ public interface MyComponent {
 
 ---
 
-### Constructor Parameters
+## Constructor Parameters
 
 Modules can depend on values passed to their constructor, implementing **Inversion of Control (IoC)**.
 
-### Example:
+## Example:
 ```java
 @Module
 public class ConfigModule {
@@ -167,7 +167,7 @@ public interface MyComponent {
 }
 ```
 
-### Application Code:
+## Application Code:
 ```java
 public class Main {
     public static void main(String[] args) {
@@ -181,11 +181,11 @@ public class Main {
 
 ---
 
-## Objects being provided can also have holes
+# Objects being provided can also have holes
 
 Objects provided by Dagger can also have their own dependencies (holes), which are filled by the graph.
 
-### Example:
+## Example:
 ```java
 public class MyService {
     private final Dependency dependency;
@@ -214,21 +214,21 @@ public interface MyComponent {
 
 ---
 
-## Advanced Usage
+# Advanced Usage
 
-### Subcomponents
+## Subcomponents
 
 Subcomponents are used for parent-child lifecycle relationships. The relationship is explicitly declared at compile time. Controlling object lifecycles involves using scopes.
 
 ---
 
-### Component Dependencies
+## Component Dependencies
 
-#### Loose Coupling
+### Loose Coupling
 
 Component dependencies promote modularity by allowing components to depend on others without tightly coupling their implementation.
 
-##### Example:
+#### Example:
 
 ```java
 @Component
@@ -246,11 +246,11 @@ public interface AppComponent {
 
 ---
 
-#### DRY (Don't Repeat Yourself)
+### DRY (Don't Repeat Yourself)
 
 Component dependencies can reuse object graphs for shared logic across components. 
 
-##### Example:
+#### Example:
 
 ```java
 @Component
@@ -272,11 +272,11 @@ public class WebResource {
 
 ---
 
-#### Library
+### Library
 
 Component dependencies allow "extending" functionality provided by another component.
 
-##### Example:
+#### Example:
 A library might provide its own component (e.g., `LibraryComponent`), and the application can make use of the object graph it provides.
 
 ```java
