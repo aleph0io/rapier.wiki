@@ -1,3 +1,5 @@
+Rapier’s design includes several decisions that might not make sense at a glance. The following unpacks the thinking behind some of these foundational decisions to help users better understand these design choices and build intuition about how Rapier works.
+
 # Why are Default Values Embedded in the Configuration Source Annotations?
 
 ## Dagger's Model for Dependency Injection
