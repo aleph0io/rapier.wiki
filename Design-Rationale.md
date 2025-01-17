@@ -40,7 +40,6 @@ This design enables flexibility.
 
 If users require a single default value across all dependencies, they can define it as a constant:
 
-    ```java
     @Module
     public class ExampleModule {
         public static final String FOO_DEFAULT_VALUE = "123";
@@ -57,7 +56,6 @@ If users require a single default value across all dependencies, they can define
             return Quux.ofFoo(foo);
         }
     }
-    ```
 
 If users need different default values for the same type, embedding the default value in the annotation allows this use case, too.
 
