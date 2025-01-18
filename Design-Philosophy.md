@@ -12,13 +12,17 @@ Rapier is only concerned with injection sites. Therefore, out of a desire to max
 
 Everything else is offloaded to Dagger.
 
+# Trust Dagger, but Verify
+
+Dagger is a complex library under active development, and it's important that Rapier keep up. Therefore, Rapier uses tests to verify every assumption that Rapier makes about how Dagger functions. That way, when Dagger zigs, Rapier zigs too.
+
 # Boilerplate is bad
 
 Minimizing boilerplate code is Rapier's raison d'être.
 
 If there is a fork in the design road and one path has less boilerplate than the other, in general, prefer the path with less boilerplate.
 
-# Simpler is better
+# Simplicity is good
 
 Since this library is intended to be used and understood by other people, simplicity is a virtue.
 
