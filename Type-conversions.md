@@ -36,3 +36,9 @@ Some Rapier modules also provide their configuration data as a `List<String>`. T
 * Types `T` with a method `public static T valueOf(List<String>)`
 * Types `T` with a constructor `public T(List<String>)`
 
+# Exceptions
+
+If the converted parameter is not nullable and the conversion results in a `null` value, then an `IllegalStateException` is thrown.
+
+If the conversion results in an exception of any type, then a `IllegalArgumentException` is thrown with the original exception as the cause.
+
