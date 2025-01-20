@@ -18,7 +18,7 @@ It must not be a snapshot. We can't release with pending changes, so commit.
 
 This will build and push the result to Maven Central. Credentials are stored in a special `$HOME/.m2/settings.xml` file.
 
-    mvn deploy
+    mvn -s /path/to/settings.xml -Prelease -Pcentral deploy
 
 # 4. Release
 
