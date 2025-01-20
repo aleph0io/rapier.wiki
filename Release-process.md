@@ -4,7 +4,7 @@ This page is useful for project admins with release permissions *only*.
 
 Ensure that everything is working properly.
 
-    mvn clean compile install verify
+    mvn clean compile test verify
 
 # 2. Set the release version
 
