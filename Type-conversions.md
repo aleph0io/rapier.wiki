@@ -24,9 +24,15 @@ Most Rapier modules provide their configuration data as a `String` by default. T
 
 * Primitives (i.e., `byte`, `short`, `int`, `long`, `char`, `float`, `double`, `boolean`)
 * Boxed primitives (i.e., `Byte`, `Short`, `Integer`, `Long`, `Character`, `Float`, `Double`, `Boolean`)
-* Types `T` with a method `public static T fromString(String)`
+* Types `T` with a method `public static T fromString(String)`. In addition to custom user types, this adds support for the following built-in JRE types:
+    * `java.util.UUID`
 * Types `T` with a method `public static T valueOf(String)`
-* types `T` with a constructor `public T(String)`
+* Types `T` with a constructor `public T(String)`. In addition to custom user types, this adds support for the following built-in JRE types:
+    * `java.net.URL`
+    * `java.net.URI`
+    * `java.io.File`
+    * `java.math.BigDecimal`
+    * `java.math.BigInteger`
 
 ## From `java.util.List<java.lang.String>`
 
@@ -42,3 +48,86 @@ If the converted parameter is not nullable and the conversion results in a `null
 
 If the conversion results in an exception of any type, then a `IllegalArgumentException` is thrown with the original exception as the cause.
 
+# Manual conversions
+
+Users can always opt to use manual Dagger conversions instead of the standard Rapier conversions.
+
+For example, using the Rapier environment variable module, Rapier will generate a standard conversion for the given `TIMEOUT` environment variable to the requested `int` type for the given component:
+
+    @Component(modules = RapierExampleComponentEnvironmentVariableModule.class)
+    public interface ExampleComponent {
+        @EnvironmentVariable(value="TIMEOUT", defaultValue="30000")
+        public int timeout();
+    }
+
+    /**
+     * Rapier would generate code like this from the injection site in 
+     * ExampleComponent.
+     */
+    @Module
+    public class RapierExampleComponentEnvironmentVariableModule {
+        @Provides
+        @EnvironmentVariable(value="TIMEOUT", defaultValue="30000")
+        public String provideEnvironmentVariableTimeoutAsString() {
+            final String result=env.get("TIMEOUT");
+            if(result == null)
+                return "30000";
+            return result;
+        }
+
+        @Provides
+        @EnvironmentVariable(value="TIMEOUT", defaultValue="30000")
+        public int provideEnvironmentVariableTimeoutAsInt(
+                @EnvironmentVariable(value="TIMEOUT", defaultValue="30000")
+                String value) {
+            return Integer.parseInt(value);
+        }       
+    }
+
+If the user prefers to perform the conversion manually, this approach supports that:
+
+    @Component(modules = {
+        RapierExampleComponentEnvironmentVariableModule.class,
+        ExampleModule.class
+    })
+    public interface ExampleComponent {
+        /**
+         * Users can use whatever qualifier they like, or no qualifier.
+         * This is just for clarity in this example.
+         */
+        @Named("timeout")
+        public int timeout();
+    }
+
+    /**
+     * The user performs the conversion themselves with this module.
+     */
+    @Module
+    public class ExampleModule {
+        @Provides
+        public int provideTimeoutAsInt(
+                @EnvironmentVariable(value="TIMEOUT", defaultValue="30000")
+                String value) {
+            final int result=Integer.parseInt(value);
+            // Custom validation logic here, or whatever
+            return result;
+        }
+    }
+
+    /**
+     * Rapier would generate code like this from the injection site in 
+     * ExampleModule.
+     */
+    @Module
+    public class RapierExampleComponentEnvironmentVariableModule {
+        @Provides
+        @EnvironmentVariable(value="TIMEOUT", defaultValue="30000")
+        public String provideEnvironmentVariableTimeoutAsString() {
+            final String result=env.get("TIMEOUT");
+            if(result == null)
+                return "30000";
+            return result;
+        }
+    }
+
+The only real difference between the two is careful use of the `@EnvironmentVariable` annotation. The same approach works for all Rapier modules. Just use Rapier to generate code for the default (or any convenient) representation, then bring your own module with a factory method to perform the conversion.
