@@ -50,9 +50,9 @@ If the conversion results in an exception of any type, then a `IllegalArgumentEx
 
 # Manual conversions
 
-Users can always opt to use manual Dagger conversions instead of the standard Rapier conversions.
+Users can choose to perform manual Dagger conversions instead of relying on the standard Rapier-generated conversions.
 
-For example, using the Rapier environment variable module, Rapier will generate a standard conversion for the given `TIMEOUT` environment variable to the requested `int` type for the given component:
+For example, when using the Rapier environment variable module, Rapier automatically generates a standard conversion for the TIMEOUT environment variable to the requested int type for the specified component:
 
     @Component(modules = RapierExampleComponentEnvironmentVariableModule.class)
     public interface ExampleComponent {
@@ -84,7 +84,7 @@ For example, using the Rapier environment variable module, Rapier will generate 
         }       
     }
 
-If the user prefers to perform the conversion manually, this approach supports that:
+Users who prefer to handle the conversion manually can use the following approach instead:
 
     @Component(modules = {
         RapierExampleComponentEnvironmentVariableModule.class,
@@ -130,4 +130,6 @@ If the user prefers to perform the conversion manually, this approach supports t
         }
     }
 
-The only real difference between the two is careful use of the `@EnvironmentVariable` annotation. The same approach works for all Rapier modules. Just use Rapier to generate code for the default (or any convenient) representation, then bring your own module with a factory method to perform the conversion.
+The main difference between the two approaches lies in how the `@EnvironmentVariable` annotation is used. The first example uses the `@EnvironmentVariable` annotation on the `public int timeout()` method, whereas the second example uses the `@EnvironmentVariable` annotation on the parameter of the `public int provisionTimeoutAsInt(String)` method.
+
+This flexibility allows users to leverage Rapier to generate code for a default or convenient representation while providing their own modules with factory methods to handle the conversion instead of being forced to use the standard conversion. This approach works consistently across all Rapier modules.
